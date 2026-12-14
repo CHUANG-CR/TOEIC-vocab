@@ -1,15 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-TW">
+<meta charset="UTF-8">
 <body>
   <h1 id="w">載入中...</h1>
-  <p id="m"></p>
+  <p id="m" style="font-size: 20px; font-weight: bold;"></p>
+  <p id="ex" style="color: #555;"></p>
   <button onclick="i++; show()">下一個</button>
+
   <script>
     let list = [], i = 0;
-    fetch('toeic_vocabulary.json').then(r => r.json()).then(d => { list = d; show(); });
+    fetch('toeic_vocabulary.json')
+      .then(r => r.json())
+      .then(d => { list = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]); show(); });
+
     function show() {
-      document.getElementById('w').innerText = list[i].english_word || JSON.stringify(list[i]);
-      document.getElementById('m').innerText = list[i].chinese_meaning || '';
+      const item = list[i];
+      document.getElementById('w').innerText = `${item.english_word} (${(item.parts_of_speech || []).join(', ')})`;
+      document.getElementById('m').innerText = item.chinese_definition;
+      const ex = (item.examples || [])[0];
+      document.getElementById('ex').innerText = ex ? `${ex.english}\n${ex.chinese}` : '';
     }
   </script>
 </body>
