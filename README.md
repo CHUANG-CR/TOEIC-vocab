@@ -1,7 +1,8 @@
 # TOEIC-vocab
 
 * **資料來源**：[https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main](https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main)
-* **互動刷卡網頁**：[https://chuang-cr.github.io/TOEIC-vocab/](https://chuang-cr.github.io/TOEIC-vocab/)
+* **資料來源**：[kknono668/toeic-vocab-tw](https://huggingface.co/datasets/kknono668/toeic-vocab-tw)（原作者：`kknono668`，採用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權，本專案經整理與部分修正）
+
 ---
 
 ## 📁 專案結構說明
