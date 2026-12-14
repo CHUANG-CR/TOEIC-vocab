@@ -3,30 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>多益單字 100 字分區刷卡</title>
+  <title>多益商務主題刷卡</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 15px; line-height: 1.6; }
-    select, button { padding: 10px 14px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 15px 0; background: #fafafa; }
-    .word { font-size: 32px; font-weight: bold; color: #1a73e8; margin: 0 0 8px 0; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    select, button { padding: 10px 12px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
+    select { flex: 1; min-width: 140px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 12px 0; background: #fafafa; }
+    .word { font-size: 32px; font-weight: bold; color: #1a73e8; margin: 0 0 6px 0; }
+    .badge { display: inline-block; background: #e8f0fe; color: #1a73e8; padding: 2px 8px; border-radius: 6px; font-size: 13px; margin-right: 6px; }
     .meaning { font-size: 22px; font-weight: bold; margin: 12px 0; }
     .ex { background: #fff; padding: 12px; border-left: 4px solid #1a73e8; color: #333; margin-top: 12px; }
     .nav { display: flex; gap: 10px; }
-    .nav button { flex: 1; background: #1a73e8; color: white; border: none; font-weight: bold; }
+    .nav button { flex: 1; background: #1a73e8; color: white; border: none; font-weight: bold; font-size: 16px; }
     .nav button:disabled { background: #ccc; cursor: not-allowed; }
   </style>
 </head>
 <body>
 
-  <div>
-    <label for="groupSelect"><b>選擇區間：</b></label>
-    <select id="groupSelect" onchange="jumpToGroup()"></select>
-    <span id="status" style="margin-left: 8px; color: #666;">載入中...</span>
+  <div class="controls">
+    <select id="catSelect" onchange="onCategoryChange()"></select>
+    <select id="groupSelect" onchange="onGroupChange()"></select>
   </div>
+  <div id="status" style="color: #666; font-size: 14px;">載入單字庫中...</div>
 
   <div class="card">
-    <h1 class="word" id="w">載入單字庫中...</h1>
-    <div id="pos" style="color: #666;"></div>
+    <h1 class="word" id="w">載入中...</h1>
+    <div id="meta"></div>
     <div class="meaning" id="m"></div>
     <div class="ex" id="ex"></div>
   </div>
@@ -37,52 +40,75 @@
   </div>
 
   <script>
-    let list = [];
+    let allData = [];
+    let currentList = [];
     let i = 0;
-    const CHUNK = 100; // 每 100 個字一區
+    const CHUNK = 50; // 每個主題內再以 50 字為一組
 
     fetch('toeic_vocabulary.json')
       .then(r => r.json())
       .then(d => {
-        list = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]);
-        buildMenu();
-        show();
+        allData = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]);
+        initCategories();
       });
 
-    // 自動建立每 100 個單字的下拉選單（涵蓋全部單字）
-    function buildMenu() {
-      const sel = document.getElementById('groupSelect');
-      for (let start = 0; start < list.length; start += CHUNK) {
-        const end = Math.min(start + CHUNK, list.length);
+    function initCategories() {
+      const catSel = document.getElementById('catSelect');
+      const counts = {};
+      allData.forEach(item => {
+        const c = item.category || '未分類';
+        counts[c] = (counts[c] || 0) + 1;
+      });
+
+      // 加入「全部單字」與各「商務主題」選項
+      catSel.innerHTML = `<option value="ALL">全部主題 (${allData.length}字)</option>`;
+      Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `${cat} (${counts[cat]}字)`;
+        catSel.appendChild(opt);
+      });
+
+      onCategoryChange();
+    }
+
+    function onCategoryChange() {
+      const selectedCat = document.getElementById('catSelect').value;
+      currentList = selectedCat === 'ALL'
+        ? allData
+        : allData.filter(item => (item.category || '未分類') === selectedCat);
+
+      const grpSel = document.getElementById('groupSelect');
+      grpSel.innerHTML = '';
+      for (let start = 0; start < currentList.length; start += CHUNK) {
+        const end = Math.min(start + CHUNK, currentList.length);
         const opt = document.createElement('option');
         opt.value = start;
         opt.textContent = `第 ${start + 1} ～ ${end} 字`;
-        sel.appendChild(opt);
+        grpSel.appendChild(opt);
       }
+
+      i = 0;
+      show();
     }
 
-    // 切換選單時直接跳到該區間的第一個單字
-    function jumpToGroup() {
+    function onGroupChange() {
       i = Number(document.getElementById('groupSelect').value);
       show();
     }
 
-    function prev() {
-      if (i > 0) { i--; show(); }
-    }
-
-    function next() {
-      if (i < list.length - 1) { i++; show(); }
-    }
+    function prev() { if (i > 0) { i--; show(); } }
+    function next() { if (i < currentList.length - 1) { i++; show(); } }
 
     function show() {
-      const item = list[i];
-      // 同步更新下拉選單目前所在的 100 字區間
+      const item = currentList[i];
       document.getElementById('groupSelect').value = Math.floor(i / CHUNK) * CHUNK;
-      document.getElementById('status').innerText = `總進度：${i + 1} / ${list.length}`;
+      document.getElementById('status').innerText = `本主題進度：第 ${i + 1} / ${currentList.length} 字`;
 
       document.getElementById('w').innerText = item.english_word;
-      document.getElementById('pos').innerText = (item.parts_of_speech || []).join(', ');
+      const pos = (item.parts_of_speech || []).join(', ');
+      const stars = item.star_rating ? '⭐'.repeat(item.star_rating) : '';
+      document.getElementById('meta').innerHTML = `<span class="badge">${item.category || ''}</span><span>${pos} ${stars}</span>`;
       document.getElementById('m').innerText = item.chinese_definition;
 
       const ex = (item.examples || [])[0];
@@ -91,7 +117,7 @@
         : '（無例句）';
 
       document.getElementById('prevBtn').disabled = (i === 0);
-      document.getElementById('nextBtn').disabled = (i === list.length - 1);
+      document.getElementById('nextBtn').disabled = (i === currentList.length - 1);
     }
   </script>
 </body>
