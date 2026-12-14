@@ -7,9 +7,41 @@
 
 ## 📁 專案結構說明
 
-* [`index.html`](./index.html)：GitHub Pages 互動刷單字網頁（支援 15 大商務主題篩選、遮罩測驗、語音朗讀與不熟重刷佇列）。
-* [`toeic_vocabulary.json`](./Data/toeic_vocabulary.json)：完整原始單字資料庫（共 11,154 字，供前端網頁讀取使用）。
-* [`Wordlists/`](./csv)：依「15 大商務主題」與「重要度星級」拆分的 `.csv` 表格檔，方便在 GitHub 線上直接搜尋或匯入試算表查閱。
+```text
+TOEIC-vocab/
+├── index.html                   # 網頁主頁面
+├── README.md                    # 專案說明文件
+├── Assets/                      # 網頁靜態資源
+│   ├── script.js                # 互動與資料篩選邏輯
+│   └── style.css                # 網頁樣式表
+├── Data/                        # 整合後的網頁資料來源
+│   └── toeic_vocabulary.json    # 供前端讀取的完整單字庫 JSON
+└── Wordlists/                   # 依商業情境與重要度分類的原始單字表 (共 15 類)
+    ├── communication/           # 溝通協調
+    │   ├── 01-5star-essential.csv   # ★★★★★ 核心必考
+    │   ├── 02-4star-core.csv        # ★★★★☆ 重要常用
+    │   ├── 03-3star-advanced.csv    # ★★★☆☆ 進階字彙
+    │   └── 04-1to2star-rare.csv     # ★☆☆☆☆ 補充冷門
+    ├── customer-service/        # 客戶服務
+    ├── finance-accounting/      # 財務會計
+    ├── general-professional/    # 一般職場通用
+    ├── hospitality-dining/      # 飯店餐飲
+    ├── human-resources/         # 人力資源
+    ├── legal-compliance-safety/ # 法務合規與安全
+    ├── marketing-sales/         # 行銷與業務
+    ├── meetings-presentations/  # 會議與簡報
+    ├── office-daily/            # 日常辦公
+    ├── operations-management/   # 營運管理
+    ├── property-real-estate/    # 房地產與物業
+    ├── purchasing-logistics/    # 採購與物流
+    ├── technology-support/      # 科技與技術支援
+    └── travel-transportation/   # 差旅與交通
+```
+
+### 說明
+* **`index.html` & `Assets/`**：負責多益單字網頁的介面呈現與搜尋/篩選功能。
+* **`Data/toeic_vocabulary.json`**：將所有分類彙整後的結構化資料，供網頁直接載入。
+* **`Wordlists/`**：依 15 個職場主題分類的原始 `.csv` 單字檔，每個主題皆依考頻星等（1★～5★）拆分為 4 個等級檔案（註：`customer-service` 目前包含 3★～5★ 檔案）。
 
 ---
 
