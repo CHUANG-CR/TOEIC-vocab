@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的多益互動單字庫</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 650px; margin: 20px auto; padding: 0 15px; background: #f4f6f9; color: #222; }
+    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-top: 15px; }
+    .word { font-size: 32px; font-weight: bold; color: #1a73e8; margin: 0; }
+    .meta { color: #666; font-size: 14px; margin: 8px 0 16px; }
+    .meaning { font-size: 20px; font-weight: bold; margin: 15px 0; padding: 12px; background: #f0f4ff; border-radius: 8px; }
+    .hidden { filter: blur(6px); user-select: none; cursor: pointer; }
+    .example { background: #f9f9f9; padding: 12px; border-left: 4px solid #1a73e8; margin: 12px 0; line-height: 1.6; }
+    button { padding: 10px 16px; font-size: 15px; border: none; border-radius: 8px; cursor: pointer; margin-right: 8px; margin-top: 8px; }
+    .btn-primary { background: #1a73e8; color: white; }
+    .btn-secondary { background: #e0e0e0; color: #333; }
+    .btn-success { background: #2e7d32; color: white; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select { padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>📖 多益互動單字庫 (<span id="progress">載入中...</span>)</h2>
+  
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="搜尋單字或中文..." oninput="filterWords()">
+    <select id="levelFilter" onchange="filterWords()">
+      <option value="ALL">全部等級</option>
+      <option value="750">目標 750 核心 (3星以上)</option>
+    </select>
+    <button class="btn-secondary" onclick="toggleBlur()">👁️ 切換遮罩測試</button>
+  </div>
+
+  <div class="card" id="card">
+    <p>正在下載 22.5 MB 單字庫，初次載入約需 2～5 秒...</p>
+  </div>
+
+  <script>
+    let allWords = [];
+    let filteredWords = [];
+    let currentIndex = 0;
+    let blurMode = false;
+    let seenSet = new Set(JSON.parse(localStorage.getItem('toeic_seen') || '[]'));
+
+    fetch('./toeic_vocabulary.json')
+      .then(res => res.json())
+      .then(data => {
+        allWords = data;
+        filterWords();
+      })
+      .catch(err => {
+        document.getElementById('card').innerHTML = `<p style="color:red;">載入失敗：${err.message}</p>`;
+      });
+
+    function filterWords() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const lvl = document.getElementById('levelFilter').value;
+      filteredWords = allWords.filter(item => {
+        const text = JSON.stringify(item).toLowerCase();
+        const matchQuery = !q || text.includes(q);
+        const importance = item.importance || item.stars || item.level || 3;
+        const matchLevel = lvl === 'ALL' || Number(importance) >= 3;
+        return matchQuery && matchLevel;
+      });
+      currentIndex = 0;
+      renderCard();
+    }
+
+    function speak(text) {
+      if (!text) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleBlur() {
+      blurMode = !blurMode;
+      renderCard();
+    }
+
+    function markSeenAndNext() {
+      const item = filteredWords[currentIndex];
+      const word = item.english_word || item.word || Object.values(item)[0];
+      seenSet.add(word);
+      localStorage.setItem('toeic_seen', JSON.stringify([...seenSet]));
+      if (currentIndex < filteredWords.length - 1) {
+        currentIndex++;
+        renderCard();
+      }
+    }
+
+    function renderCard() {
+      const prog = document.getElementById('progress');
+      if (filteredWords.length === 0) {
+        prog.textContent = '0 / 0';
+        document.getElementById('card').innerHTML = '<p>找不到符合的單字</p>';
+        return;
+      }
+      const item = filteredWords[currentIndex];
+      const word = item.english_word || item.word || '';
+      const pos = item.part_of_speech || item.pos || '';
+      const meaning = item.chinese_meaning || item.meaning || item.definition || JSON.stringify(item);
+      const exEn = item.example_sentence_en || item.example_en || '';
+      const exZh = item.example_sentence_zh || item.example_zh || '';
+      const category = item.category || item.domain || '';
+      const isSeen = seenSet.has(word) ? '✅ 已看過' : '🆕 未讀';
+
+      prog.textContent = `${currentIndex + 1} / ${filteredWords.length} (已累積看過 ${seenSet.size} 字)`;
+
+      document.getElementById('card').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h1 class="word">${word}</h1>
+          <span>${isSeen}</span>
+        </div>
+        <div class="meta">${pos} ${category ? '｜ ' + category : ''}</div>
+        <button class="btn-secondary" onclick="speak('${word.replace(/'/g, "\\'")}')">🔊 念單字</button>
+        ${exEn ? `<button class="btn-secondary" onclick="speak('${exEn.replace(/'/g, "\\'")}')">🔊 念例句</button>` : ''}
+        <div class="meaning ${blurMode ? 'hidden' : ''}" onclick="this.classList.remove('hidden')">${meaning}</div>
+        ${exEn ? `<div class="example ${blurMode ? 'hidden' : ''}" onclick="this.classList.remove('hidden')"><div><b>${exEn}</b></div><div style="color:#555; margin-top:4px;">${exZh}</div></div>` : ''}
+        <div style="margin-top: 20px;">
+          <button class="btn-secondary" onclick="if(currentIndex>0){currentIndex--;renderCard();}">⬅️ 上一字</button>
+          <button class="btn-success" onclick="markSeenAndNext()">✔️ 確認已看過並跳下一字</button>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
