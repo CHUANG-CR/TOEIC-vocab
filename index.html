@@ -1,24 +1,97 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
-<meta charset="UTF-8">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多益單字 100 字分區刷卡</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 15px; line-height: 1.6; }
+    select, button { padding: 10px 14px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 15px 0; background: #fafafa; }
+    .word { font-size: 32px; font-weight: bold; color: #1a73e8; margin: 0 0 8px 0; }
+    .meaning { font-size: 22px; font-weight: bold; margin: 12px 0; }
+    .ex { background: #fff; padding: 12px; border-left: 4px solid #1a73e8; color: #333; margin-top: 12px; }
+    .nav { display: flex; gap: 10px; }
+    .nav button { flex: 1; background: #1a73e8; color: white; border: none; font-weight: bold; }
+    .nav button:disabled { background: #ccc; cursor: not-allowed; }
+  </style>
+</head>
 <body>
-  <h1 id="w">載入中...</h1>
-  <p id="m" style="font-size: 20px; font-weight: bold;"></p>
-  <p id="ex" style="color: #555;"></p>
-  <button onclick="i++; show()">下一個</button>
+
+  <div>
+    <label for="groupSelect"><b>選擇區間：</b></label>
+    <select id="groupSelect" onchange="jumpToGroup()"></select>
+    <span id="status" style="margin-left: 8px; color: #666;">載入中...</span>
+  </div>
+
+  <div class="card">
+    <h1 class="word" id="w">載入單字庫中...</h1>
+    <div id="pos" style="color: #666;"></div>
+    <div class="meaning" id="m"></div>
+    <div class="ex" id="ex"></div>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn" onclick="prev()">⬅️ 上一個</button>
+    <button id="nextBtn" onclick="next()">下一個 ➡️</button>
+  </div>
 
   <script>
-    let list = [], i = 0;
+    let list = [];
+    let i = 0;
+    const CHUNK = 100; // 每 100 個字一區
+
     fetch('toeic_vocabulary.json')
       .then(r => r.json())
-      .then(d => { list = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]); show(); });
+      .then(d => {
+        list = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]);
+        buildMenu();
+        show();
+      });
+
+    // 自動建立每 100 個單字的下拉選單（涵蓋全部單字）
+    function buildMenu() {
+      const sel = document.getElementById('groupSelect');
+      for (let start = 0; start < list.length; start += CHUNK) {
+        const end = Math.min(start + CHUNK, list.length);
+        const opt = document.createElement('option');
+        opt.value = start;
+        opt.textContent = `第 ${start + 1} ～ ${end} 字`;
+        sel.appendChild(opt);
+      }
+    }
+
+    // 切換選單時直接跳到該區間的第一個單字
+    function jumpToGroup() {
+      i = Number(document.getElementById('groupSelect').value);
+      show();
+    }
+
+    function prev() {
+      if (i > 0) { i--; show(); }
+    }
+
+    function next() {
+      if (i < list.length - 1) { i++; show(); }
+    }
 
     function show() {
       const item = list[i];
-      document.getElementById('w').innerText = `${item.english_word} (${(item.parts_of_speech || []).join(', ')})`;
+      // 同步更新下拉選單目前所在的 100 字區間
+      document.getElementById('groupSelect').value = Math.floor(i / CHUNK) * CHUNK;
+      document.getElementById('status').innerText = `總進度：${i + 1} / ${list.length}`;
+
+      document.getElementById('w').innerText = item.english_word;
+      document.getElementById('pos').innerText = (item.parts_of_speech || []).join(', ');
       document.getElementById('m').innerText = item.chinese_definition;
+
       const ex = (item.examples || [])[0];
-      document.getElementById('ex').innerText = ex ? `${ex.english}\n${ex.chinese}` : '';
+      document.getElementById('ex').innerHTML = ex
+        ? `<div><b>${ex.english}</b></div><div style="color:#555; margin-top:4px;">${ex.chinese}</div>`
+        : '（無例句）';
+
+      document.getElementById('prevBtn').disabled = (i === 0);
+      document.getElementById('nextBtn').disabled = (i === list.length - 1);
     }
   </script>
 </body>
