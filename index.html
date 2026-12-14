@@ -21,15 +21,21 @@
   </div>
   <div id="status">載入單字庫中...</div>
   
-<div class="word-row">
-  <h1 class="word" id="w">載入中...</h1>
-  <button id="speakBtn" onclick="speakWord()" title="聆聽發音">▶</button>
-</div>
+    <div class="card">
+      <div class="word-row">
+        <h1 class="word" id="w">載入中...</h1>
+        <div class="flag-group">
+          <button class="flag-btn" onclick="speakWord('en-US')" title="美式發音">🇺🇸</button>
+          <button class="flag-btn" onclick="speakWord('en-GB')" title="英式發音">🇬🇧</button>
+          <button class="flag-btn" onclick="speakWord('en-AU')" title="澳式發音">🇦🇺</button>
+        </div>
+      </div>
 
-    <div id="meta"></div>
-    <div class="meaning" id="m"></div>
-    <div class="ex" id="ex"></div>
-  </div>
+      <div id="meta"></div>
+      <div class="meaning" id="m"></div>
+      <div class="ex" id="ex"></div>
+    </div>
+
 
   <div class="nav">
     <button id="prevBtn" onclick="prev()">⬅️ 上一個</button>
