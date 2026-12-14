@@ -1,7 +1,7 @@
 # TOEIC-vocab
 
-* **資料來源**：[https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main](https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main)
-* **互動刷卡網頁**：[https://chuang-cr.github.io/TOEIC-vocab/](https://chuang-cr.github.io/TOEIC-vocab/)
+* **資料來源**：[https://huggingface.co](https://huggingface.co)
+* **互動刷卡網頁**：[https://github.io](https://github.io)
 
 ---
 
@@ -17,25 +17,25 @@ TOEIC-vocab/
 ├── Data/                        # 整合後的網頁資料來源
 │   └── toeic_vocabulary.json    # 供前端讀取的完整單字庫 JSON
 └── Wordlists/                   # 依商業情境與重要度分類的原始單字表 (共 15 類)
-    ├── communication/           # 溝通協調
+    ├── communication/           # 溝通互動
     │   ├── 01-5star-essential.csv   # ★★★★★ 核心必考
     │   ├── 02-4star-core.csv        # ★★★★☆ 重要常用
     │   ├── 03-3star-advanced.csv    # ★★★☆☆ 進階字彙
     │   └── 04-1to2star-rare.csv     # ★☆☆☆☆ 補充冷門
     ├── customer-service/        # 客戶服務
-    ├── finance-accounting/      # 財務會計
-    ├── general-professional/    # 一般職場通用
-    ├── hospitality-dining/      # 飯店餐飲
+    ├── finance-accounting/      # 金融與會計
+    ├── general-professional/    # 一般專業
+    ├── hospitality-dining/      # 住宿與餐飲
     ├── human-resources/         # 人力資源
     ├── legal-compliance-safety/ # 法務合規與安全
-    ├── marketing-sales/         # 行銷與業務
+    ├── marketing-sales/         # 行銷與銷售
     ├── meetings-presentations/  # 會議與簡報
-    ├── office-daily/            # 日常辦公
+    ├── office-daily/            # 辦公日常
     ├── operations-management/   # 營運管理
-    ├── property-real-estate/    # 房地產與物業
+    ├── property-real-estate/    # 物業與不動產
     ├── purchasing-logistics/    # 採購與物流
     ├── technology-support/      # 科技與技術支援
-    └── travel-transportation/   # 差旅與交通
+    └── travel-transportation/   # 旅遊與交通
 ```
 
 ### 說明
@@ -49,27 +49,27 @@ TOEIC-vocab/
 
 | 資料夾連結 | 對應商務主題 | 內容涵蓋情境 |
 | :--- | :--- | :--- |
+| [`communication`](./Wordlists/communication) | 溝通互動 | 商務書信、電子郵件、電話溝通與協商討論 |
+| [`customer-service`](./Wordlists/customer-service) | 客戶服務 | 售後支援、客訴處理、產品保固與服務諮詢 |
+| [`finance-accounting`](./Wordlists/finance-accounting) | 金融與會計 | 財務報表、預算編列、銀行業務、投資與稅務 |
 | [`general-professional`](./Wordlists/general-professional) | 一般專業 | 通用商務與職場核心高頻詞彙 |
+| [`hospitality-dining`](./Wordlists/hospitality-dining) | 住宿與餐飲 | 飯店住宿、商務宴請、餐廳訂位與餐飲服務 |
+| [`human-resources`](./Wordlists/human-resources) | 人力資源 | 招募面試、薪資福利、員工培訓與績效考核 |
+| [`legal-compliance-safety`](./Wordlists/legal-compliance-safety) | 法務合規與安全 | 商業合約、智慧財產、法規遵循與職場安全規範 |
+| [`marketing-sales`](./Wordlists/marketing-sales) | 行銷與銷售 | 市場調查、廣告推廣、產品定價與業務開發 |
+| [`meetings-presentations`](./Wordlists/meetings-presentations) | 會議與簡報 | 會議議程、報告發表、圖表分析與決議紀錄 |
 | [`office-daily`](./Wordlists/office-daily) | 辦公日常 | 辦公室設備、日常行政、文書與工作流程 |
 | [`operations-management`](./Wordlists/operations-management) | 營運管理 | 公司經營、策略規劃、專案管理與企業發展 |
-| [`communication`](./Wordlists/communication) | 溝通互動 | 商務書信、電子郵件、電話溝通與協商討論 |
-| [`finance-accounting`](./Wordlists/finance-accounting) | 金融與會計 | 財務報表、預算編列、銀行業務、投資與稅務 |
-| [`marketing-sales`](./Wordlists/marketing-sales) | 行銷與銷售 | 市場調查、廣告推廣、產品定價與業務開發 |
-| [`human-resources`](./Wordlists/human-resources) | 人力資源 | 招募面試、薪資福利、員工培訓與績效考核 |
-| [`purchasing-logistics`](./Wordlists/purchasing-logistics) | 採購與物流 | 供應鏈、採購訂單、庫存管理、運輸與報關 |
-| [`customer-service`](./Wordlists/customer-service) | 客戶服務 | 售後支援、客訴處理、產品保固與服務諮詢 |
-| [`meetings-presentations`](./Wordlists/meetings-presentations) | 會議與簡報 | 會議議程、報告發表、圖表分析與決議紀錄 |
-| [`technology-support`](./Wordlists/technology-support) | 科技與技術支援 | 資訊系統、軟硬體維護、網路通訊與技術故障排除 |
-| [`legal-compliance-safety`](./Wordlists/legal-compliance-safety) | 法務合規與安全 | 商業合約、智慧財產、法規遵循與職場安全規範 |
-| [`travel-transportation`](./Wordlists/travel-transportation) | 旅遊與交通 | 商務出差、航班訂位、大眾運輸與行程安排 |
-| [`hospitality-dining`](./Wordlists/hospitality-dining) | 住宿與餐飲 | 飯店住宿、商務宴請、餐廳訂位與餐飲服務 |
 | [`property-real-estate`](./Wordlists/property-real-estate) | 物業與不動產 | 辦公室租賃、房地產買賣、設施維護與空間規劃 |
+| [`purchasing-logistics`](./Wordlists/purchasing-logistics) | 採購與物流 | 供應鏈、採購訂單、庫存管理、運輸與報關 |
+| [`technology-support`](./Wordlists/technology-support) | 科技與技術支援 | 資訊系統、軟硬體維護、網路通訊與技術故障排除 |
+| [`travel-transportation`](./Wordlists/travel-transportation) | 旅遊與交通 | 商務出差、航班訂位、大眾運輸與行程安排 |
 
 ---
 
 ## ⭐ 子檔案分級說明（每個主題資料夾內部）
 
-每個主題資料夾內皆依重要度星級分為 4 個 CSV 檔案（目標 **750 分** 建議優先熟讀 `01` 至 `03` 檔案）：
+每個主題資料夾內皆依重要度星級分為 4 個 CSV 檔案（目標 **750 分** 建議優先熟讀 `01` 至 `03` 檔案；註：`customer-service` 僅收錄 3★～5★ 字彙，故僅有 `01` 至 `03` 檔案）：
 
 * `01-5star-essential.csv`：**5 星超高頻核心字**（基礎且最常考的職場必備單字）
 * `02-4star-core.csv`：**4 星高頻核心字**（突破 600～750 分的關鍵詞彙）
