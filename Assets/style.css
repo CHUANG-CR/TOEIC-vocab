@@ -94,3 +94,11 @@ select {
   background: #ccc;
   cursor: not-allowed;
 }
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 2rem;
+  line-height: 1.6;
+}
