@@ -146,24 +146,25 @@ function speakText(text, accent = "en-US") {
 
   let matchedVoice = null;
 
-  if (accent === "en-US") {
-    // 美式優先尋找女聲（涵蓋 Google、Apple、Microsoft 常見美式女聲名稱）
+   if (accent === "en-US") {
+    // 美式優先尋找女聲
     matchedVoice =
       accentVoices.find((v) =>
-        /Female|Samantha|Ava|Allison|Susan|Jenny|Aria|Zira/i.test(v.name)
+        /\b(Female|Samantha|Ava|Allison|Susan|Jenny|Aria|Zira)\b/i.test(v.name)
       ) ||
-      accentVoices.find((v) => !/Male|Alex|Fred|Tom|David|Guy/i.test(v.name)) ||
+      accentVoices.find((v) => !/\b(Male|Alex|Fred|Tom|David|Guy)\b/i.test(v.name)) ||
       accentVoices[0];
   } else if (accent === "en-GB") {
-    // 英式優先尋找男聲（涵蓋 Google、Apple、Microsoft 常見英式男聲名稱）
+    // 英式優先尋找男聲（加上 \b 避免誤抓到 Female）
     matchedVoice =
       accentVoices.find((v) =>
-        /Male|Daniel|Arthur|Oliver|George|Ryan/i.test(v.name)
+        /\b(Male|Daniel|Arthur|Oliver|George|Ryan)\b/i.test(v.name)
       ) ||
       accentVoices[0];
   } else {
     matchedVoice = accentVoices[0];
   }
+
 
   if (matchedVoice) {
     utterance.voice = matchedVoice;
