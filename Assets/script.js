@@ -117,7 +117,6 @@ function show() {
       <span class="flag-group">
         <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-US')" title="美式例句">🇺🇸</button>
         <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-GB')" title="英式例句">🇬🇧</button>
-        <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-AU')" title="澳式例句">🇦🇺</button>
       </span>
     `;
     document.getElementById('ex').innerHTML = `<div><b>${ex.english}</b></div><div class="ex-zh">${ex.chinese}${flagsHtml}</div>`;
