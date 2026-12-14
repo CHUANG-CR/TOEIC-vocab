@@ -1,8 +1,7 @@
 # TOEIC-vocab
 
-* **資料來源**：[https://huggingface.co](https://huggingface.co)
-* **互動刷卡網頁**：[https://github.io](https://github.io)
-
+* **資料來源**：[https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main](https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main)
+* **互動刷卡網頁**：[https://chuang-cr.github.io/TOEIC-vocab/](https://chuang-cr.github.io/TOEIC-vocab/)
 ---
 
 ## 📁 專案結構說明
