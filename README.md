@@ -8,30 +8,30 @@
 ## 📁 專案結構說明
 
 * [`index.html`](./index.html)：GitHub Pages 互動刷單字網頁（支援 15 大商務主題篩選、遮罩測驗、語音朗讀與不熟重刷佇列）。
-* [`toeic_vocabulary.json`](./toeic_vocabulary.json)：完整原始單字資料庫（共 11,154 字，供前端網頁讀取使用）。
-* [`csv/`](./csv)：依「15 大商務主題」與「重要度星級」拆分的 `.csv` 表格檔，方便在 GitHub 線上直接搜尋或匯入試算表查閱。
+* [`toeic_vocabulary.json`](./Data/toeic_vocabulary.json)：完整原始單字資料庫（共 11,154 字，供前端網頁讀取使用）。
+* [`Wordlists/`](./csv)：依「15 大商務主題」與「重要度星級」拆分的 `.csv` 表格檔，方便在 GitHub 線上直接搜尋或匯入試算表查閱。
 
 ---
 
-## 🗂️ `csv/` 商務主題資料夾導覽（點擊直接開啟）
+## 🗂️ `Wordlists/` 商務主題資料夾導覽（點擊直接開啟）
 
 | 資料夾連結 | 對應商務主題 | 內容涵蓋情境 |
 | :--- | :--- | :--- |
-| [`general-professional`](./csv/general-professional) | 一般專業 | 通用商務與職場核心高頻詞彙 |
-| [`office-daily`](./csv/office-daily) | 辦公日常 | 辦公室設備、日常行政、文書與工作流程 |
-| [`operations-management`](./csv/operations-management) | 營運管理 | 公司經營、策略規劃、專案管理與企業發展 |
-| [`communication`](./csv/communication) | 溝通互動 | 商務書信、電子郵件、電話溝通與協商討論 |
-| [`finance-accounting`](./csv/finance-accounting) | 金融與會計 | 財務報表、預算編列、銀行業務、投資與稅務 |
-| [`marketing-sales`](./csv/marketing-sales) | 行銷與銷售 | 市場調查、廣告推廣、產品定價與業務開發 |
-| [`human-resources`](./csv/human-resources) | 人力資源 | 招募面試、薪資福利、員工培訓與績效考核 |
-| [`purchasing-logistics`](./csv/purchasing-logistics) | 採購與物流 | 供應鏈、採購訂單、庫存管理、運輸與報關 |
-| [`customer-service`](./csv/customer-service) | 客戶服務 | 售後支援、客訴處理、產品保固與服務諮詢 |
-| [`meetings-presentations`](./csv/meetings-presentations) | 會議與簡報 | 會議議程、報告發表、圖表分析與決議紀錄 |
-| [`technology-support`](./csv/technology-support) | 科技與技術支援 | 資訊系統、軟硬體維護、網路通訊與技術故障排除 |
-| [`legal-compliance-safety`](./csv/legal-compliance-safety) | 法務合規與安全 | 商業合約、智慧財產、法規遵循與職場安全規範 |
-| [`travel-transportation`](./csv/travel-transportation) | 旅遊與交通 | 商務出差、航班訂位、大眾運輸與行程安排 |
-| [`hospitality-dining`](./csv/hospitality-dining) | 住宿與餐飲 | 飯店住宿、商務宴請、餐廳訂位與餐飲服務 |
-| [`property-real-estate`](./csv/property-real-estate) | 物業與不動產 | 辦公室租賃、房地產買賣、設施維護與空間規劃 |
+| [`general-professional`](./Wordlists/general-professional) | 一般專業 | 通用商務與職場核心高頻詞彙 |
+| [`office-daily`](./Wordlists/office-daily) | 辦公日常 | 辦公室設備、日常行政、文書與工作流程 |
+| [`operations-management`](./Wordlists/operations-management) | 營運管理 | 公司經營、策略規劃、專案管理與企業發展 |
+| [`communication`](./Wordlists/communication) | 溝通互動 | 商務書信、電子郵件、電話溝通與協商討論 |
+| [`finance-accounting`](./Wordlists/finance-accounting) | 金融與會計 | 財務報表、預算編列、銀行業務、投資與稅務 |
+| [`marketing-sales`](./Wordlists/marketing-sales) | 行銷與銷售 | 市場調查、廣告推廣、產品定價與業務開發 |
+| [`human-resources`](./Wordlists/human-resources) | 人力資源 | 招募面試、薪資福利、員工培訓與績效考核 |
+| [`purchasing-logistics`](./Wordlists/purchasing-logistics) | 採購與物流 | 供應鏈、採購訂單、庫存管理、運輸與報關 |
+| [`customer-service`](./Wordlists/customer-service) | 客戶服務 | 售後支援、客訴處理、產品保固與服務諮詢 |
+| [`meetings-presentations`](./Wordlists/meetings-presentations) | 會議與簡報 | 會議議程、報告發表、圖表分析與決議紀錄 |
+| [`technology-support`](./Wordlists/technology-support) | 科技與技術支援 | 資訊系統、軟硬體維護、網路通訊與技術故障排除 |
+| [`legal-compliance-safety`](./Wordlists/legal-compliance-safety) | 法務合規與安全 | 商業合約、智慧財產、法規遵循與職場安全規範 |
+| [`travel-transportation`](./Wordlists/travel-transportation) | 旅遊與交通 | 商務出差、航班訂位、大眾運輸與行程安排 |
+| [`hospitality-dining`](./Wordlists/hospitality-dining) | 住宿與餐飲 | 飯店住宿、商務宴請、餐廳訂位與餐飲服務 |
+| [`property-real-estate`](./Wordlists/property-real-estate) | 物業與不動產 | 辦公室租賃、房地產買賣、設施維護與空間規劃 |
 
 ---
 

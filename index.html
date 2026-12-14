@@ -4,20 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>多益練習小程序</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 20px auto; padding: 0 15px; line-height: 1.6; }
-    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    select, button { padding: 10px 12px; font-size: 15px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; background: #fff; }
-    select { flex: 1; min-width: 130px; }
-    .card { border: 1px solid #ddd; border-radius: 12px; padding: 20px; margin: 12px 0; background: #fafafa; }
-    .word { font-size: 32px; font-weight: bold; color: #1a73e8; margin: 0 0 6px 0; }
-    .badge { display: inline-block; background: #e8f0fe; color: #1a73e8; padding: 2px 8px; border-radius: 6px; font-size: 13px; margin-right: 6px; }
-    .meaning { font-size: 22px; font-weight: bold; margin: 12px 0; }
-    .ex { background: #fff; padding: 12px; border-left: 4px solid #1a73e8; color: #333; margin-top: 12px; }
-    .nav { display: flex; gap: 10px; }
-    .nav button { flex: 1; background: #1a73e8; color: white; border: none; font-weight: bold; font-size: 16px; }
-    .nav button:disabled { background: #ccc; cursor: not-allowed; }
-  </style>
+  <link rel="stylesheet" href="Assets/style.css">
 </head>
 <body>
 
@@ -32,7 +19,7 @@
     </select>
     <select id="groupSelect" onchange="onGroupChange()"></select>
   </div>
-  <div id="status" style="color: #666; font-size: 14px;">載入單字庫中...</div>
+  <div id="status">載入單字庫中...</div>
 
   <div class="card">
     <h1 class="word" id="w">載入中...</h1>
@@ -46,116 +33,6 @@
     <button id="nextBtn" onclick="next()">下一個 ➡️</button>
   </div>
 
-  <script>
-    let allData = [];
-    let currentList = [];
-    let i = 0;
-    const CHUNK = 50;
-
-    fetch('toeic_vocabulary.json')
-      .then(r => r.json())
-      .then(d => {
-        allData = Array.isArray(d) ? d : (d.vocabulary || Object.values(d)[0]);
-        initCategories();
-      });
-
-    function initCategories() {
-      const catSel = document.getElementById('catSelect');
-      const counts = {};
-      allData.forEach(item => {
-        const c = item.category || '未分類';
-        counts[c] = (counts[c] || 0) + 1;
-      });
-
-      catSel.innerHTML = `<option value="ALL">全部主題 (${allData.length}字)</option>`;
-      Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = `${cat} (${counts[cat]}字)`;
-        catSel.appendChild(opt);
-      });
-
-      onFilterChange();
-    }
-
-    function onFilterChange() {
-      const selectedCat = document.getElementById('catSelect').value;
-      const selectedStar = document.getElementById('starSelect').value;
-
-      currentList = allData.filter(item => {
-        const matchCat = selectedCat === 'ALL' || (item.category || '未分類') === selectedCat;
-        const s = Number(item.star_rating || 0);
-        let matchStar = true;
-        if (selectedStar === '5') matchStar = (s >= 5);
-        else if (selectedStar === '4') matchStar = (s === 4);
-        else if (selectedStar === '3') matchStar = (s === 3);
-        else if (selectedStar === '1-2') matchStar = (s <= 2);
-        return matchCat && matchStar;
-      });
-
-      const grpSel = document.getElementById('groupSelect');
-      grpSel.innerHTML = '';
-      if (currentList.length === 0) {
-        const opt = document.createElement('option');
-        opt.value = 0;
-        opt.textContent = '無符合單字';
-        grpSel.appendChild(opt);
-      } else {
-        for (let start = 0; start < currentList.length; start += CHUNK) {
-          const end = Math.min(start + CHUNK, currentList.length);
-          const opt = document.createElement('option');
-          opt.value = start;
-          opt.textContent = `第 ${start + 1} ～ ${end} 字`;
-          grpSel.appendChild(opt);
-        }
-      }
-
-      i = 0;
-      show();
-    }
-
-    function onGroupChange() {
-      i = Number(document.getElementById('groupSelect').value);
-      show();
-    }
-
-    function prev() { if (i > 0) { i--; show(); } }
-    function next() { if (i < currentList.length - 1) { i++; show(); } }
-
-    function show() {
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-
-      if (currentList.length === 0) {
-        document.getElementById('status').innerText = '篩選結果：0 字';
-        document.getElementById('w').innerText = '此分類下無符合條件的單字';
-        document.getElementById('meta').innerHTML = '';
-        document.getElementById('m').innerText = '';
-        document.getElementById('ex').innerHTML = '';
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        return;
-      }
-
-      const item = currentList[i];
-      document.getElementById('groupSelect').value = Math.floor(i / CHUNK) * CHUNK;
-      document.getElementById('status').innerText = `目前篩選進度：第 ${i + 1} / ${currentList.length} 字`;
-
-      document.getElementById('w').innerText = item.english_word;
-      const pos = (item.parts_of_speech || []).join(', ');
-      const stars = item.star_rating ? '⭐'.repeat(item.star_rating) : '';
-      const range = item.toeic_score_range ? ` (${item.toeic_score_range})` : '';
-      document.getElementById('meta').innerHTML = `<span class="badge">${item.category || ''}</span><span>${pos} ${stars}${range}</span>`;
-      document.getElementById('m').innerText = item.chinese_definition;
-
-      const ex = (item.examples || [])[0];
-      document.getElementById('ex').innerHTML = ex
-        ? `<div><b>${ex.english}</b></div><div style="color:#555; margin-top:4px;">${ex.chinese}</div>`
-        : '（無例句）';
-
-      prevBtn.disabled = (i === 0);
-      nextBtn.disabled = (i === currentList.length - 1);
-    }
-  </script>
+  <script src="Assets/script.js"></script>
 </body>
 </html>
