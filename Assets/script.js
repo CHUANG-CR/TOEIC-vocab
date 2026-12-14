@@ -111,21 +111,53 @@ function show() {
   document.getElementById('m').innerText = item.chinese_definition;
 
   const ex = (item.examples || [])[0];
-  document.getElementById('ex').innerHTML = ex
-    ? `<div><b>${ex.english}</b></div><div class="ex-zh">${ex.chinese}</div>`
-    : '（無例句）';
+  if (ex) {
+    const safeEn = ex.english.replace(/"/g, "&quot;");
+    const flagsHtml = `
+      <span class="flag-group">
+        <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-US')" title="美式例句">🇺🇸</button>
+        <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-GB')" title="英式例句">🇬🇧</button>
+        <button class="flag-btn" data-en="${safeEn}" onclick="speakText(this.dataset.en, 'en-AU')" title="澳式例句">🇦🇺</button>
+      </span>
+    `;
+    document.getElementById('ex').innerHTML = `<div><b>${ex.english}</b></div><div class="ex-zh">${ex.chinese}${flagsHtml}</div>`;
+  } else {
+    document.getElementById('ex').innerHTML = '（無例句）';
+  }
 
   prevBtn.disabled = (i === 0);
   nextBtn.disabled = (i === currentList.length - 1);
 }
 
-function speakWord() {
-  const wordText = document.getElementById("w").textContent.trim();
-  if (!wordText || wordText === "載入中...") return;
+// 通用語音朗讀函式（可傳入單字或例句文字 + 口音代碼）
+function speakText(text, accent = "en-US") {
+  const cleanText = text.trim();
+  if (!cleanText || cleanText === "載入中...") return;
 
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(wordText);
-  utterance.lang = "en-US";
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
+  utterance.lang = accent;
   utterance.rate = 0.9;
+
+  const voices = window.speechSynthesis.getVoices();
+  const matchedVoice = voices.find(
+    (v) => v.lang === accent || v.lang.replace("_", "-") === accent
+  );
+  if (matchedVoice) {
+    utterance.voice = matchedVoice;
+  }
+
   window.speechSynthesis.speak(utterance);
 }
+
+// 朗讀上方單字
+function speakWord(accent) {
+  const wordText = document.getElementById("w").textContent;
+  speakText(wordText, accent);
+}
+
+// 預先載入瀏覽器語音包
+window.speechSynthesis.onvoiceschanged = () => {
+  window.speechSynthesis.getVoices();
+};
