@@ -1,7 +1,7 @@
 # Toeic-vocab
 
 * **資料來源**：[Hugging Face - kknono668/toeic-vocab-tw](https://huggingface.co)
-* **互動刷卡網頁**：[https://github.io](https://github.io)
+* **互動刷卡網頁**：[https://github.io](https://github.io/Toeic-vocab)
 
 ---
 
