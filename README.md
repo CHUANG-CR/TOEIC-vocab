@@ -1,4 +1,4 @@
-# Toeic-vocab
+# TOEIC-vocab
 
 * **資料來源**：[https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main](https://huggingface.co/datasets/kknono668/toeic-vocab-tw/tree/main)
 * **互動刷卡網頁**：[https://chuang-cr.github.io/TOEIC-vocab/](https://chuang-cr.github.io/TOEIC-vocab/)
