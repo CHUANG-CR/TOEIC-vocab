@@ -118,3 +118,14 @@ function show() {
   prevBtn.disabled = (i === 0);
   nextBtn.disabled = (i === currentList.length - 1);
 }
+
+function speakWord() {
+  const wordText = document.getElementById("w").textContent.trim();
+  if (!wordText || wordText === "載入中...") return;
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(wordText);
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+  window.speechSynthesis.speak(utterance);
+}
