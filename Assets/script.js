@@ -128,7 +128,7 @@ function show() {
   nextBtn.disabled = (i === currentList.length - 1);
 }
 
-// 通用語音朗讀函式（可傳入單字或例句文字 + 口音代碼）
+// 通用語音朗讀函式（美式優先女聲、英式優先男聲）
 function speakText(text, accent = "en-US") {
   const cleanText = text.trim();
   if (!cleanText || cleanText === "載入中...") return;
@@ -140,15 +140,38 @@ function speakText(text, accent = "en-US") {
   utterance.rate = 0.9;
 
   const voices = window.speechSynthesis.getVoices();
-  const matchedVoice = voices.find(
+  const accentVoices = voices.filter(
     (v) => v.lang === accent || v.lang.replace("_", "-") === accent
   );
+
+  let matchedVoice = null;
+
+  if (accent === "en-US") {
+    // 美式優先尋找女聲（涵蓋 Google、Apple、Microsoft 常見美式女聲名稱）
+    matchedVoice =
+      accentVoices.find((v) =>
+        /Female|Samantha|Ava|Allison|Susan|Jenny|Aria|Zira/i.test(v.name)
+      ) ||
+      accentVoices.find((v) => !/Male|Alex|Fred|Tom|David|Guy/i.test(v.name)) ||
+      accentVoices[0];
+  } else if (accent === "en-GB") {
+    // 英式優先尋找男聲（涵蓋 Google、Apple、Microsoft 常見英式男聲名稱）
+    matchedVoice =
+      accentVoices.find((v) =>
+        /Male|Daniel|Arthur|Oliver|George|Ryan/i.test(v.name)
+      ) ||
+      accentVoices[0];
+  } else {
+    matchedVoice = accentVoices[0];
+  }
+
   if (matchedVoice) {
     utterance.voice = matchedVoice;
   }
 
   window.speechSynthesis.speak(utterance);
 }
+
 
 // 朗讀上方單字
 function speakWord(accent) {
